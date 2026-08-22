@@ -92,12 +92,17 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --- Project-specific settings -------------------------------------------
 
-# Which class supplies food truck data. Swappable via the
-# FOOD_TRUCK_DATA_SOURCE env var, with no code changes required.
+# Which class supplies food truck data. Step 1 uses dummy in-memory data;
+# Step 2 will point this at trucks.datasources.datasf_source.DataSFFoodTruckDataSource
+# via the FOOD_TRUCK_DATA_SOURCE env var, with no code changes required.
 FOOD_TRUCK_DATA_SOURCE = os.environ.get(
     "FOOD_TRUCK_DATA_SOURCE",
-    "trucks.datasources.dummy_source.DummyFoodTruckDataSource",
+    "trucks.datasources.datasf_source.DataSFFoodTruckDataSource",
 )
+
+# Optional Socrata app token — raises the DataSF API's rate limit.
+# Free to request at https://data.sfgov.org/profile/edit/developer_settings
+DATASF_APP_TOKEN = os.environ.get("DATASF_APP_TOKEN", "")
 
 # Frontend dev server origin(s) allowed to call this API.
 CORS_ALLOWED_ORIGINS = [
