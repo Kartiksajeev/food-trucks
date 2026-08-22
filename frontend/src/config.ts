@@ -2,7 +2,7 @@
  * Base URL of the backend API. Change this if you're running the backend
  * somewhere other than the default local dev server, or once it's deployed.
  */
-export const API_BASE_URL = "http://127.0.0.1:8000/api";
+export const API_BASE_URL = "https://food-trucks-5081.onrender.com/api";
 
 /** Search radius sent to the backend, in kilometers. */
 export const SEARCH_RADIUS_KM = 2.0;
