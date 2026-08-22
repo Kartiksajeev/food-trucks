@@ -41,6 +41,24 @@ header p {
   color: var(--text-secondary);
 }
 
+#jump-to-sf {
+  margin-left: auto;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#jump-to-sf:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
 main {
   display: flex;
   height: calc(100vh - 61px);

@@ -27,13 +27,14 @@ class NearbyFoodTrucksView(APIView):
         radius_km = params.validated_data["radius_km"]
 
         logger.info(
-            "nearby_trucks_query lat=%s lon=%s radius_km=%s", lat, lon, radius_km
+            "Searching for food trucks near (%.4f, %.4f) within %.1f km",
+            lat, lon, radius_km,
         )
 
         service = get_default_service()
         trucks = service.find_nearby(latitude=lat, longitude=lon, radius_km=radius_km)
 
-        logger.info("nearby_trucks_result count=%d", len(trucks))
+        logger.info("Found %d food trucks nearby", len(trucks))
 
         serializer = NearbyTruckSerializer(trucks, many=True)
         return Response({"count": len(trucks), "results": serializer.data})

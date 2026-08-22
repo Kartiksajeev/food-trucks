@@ -44,11 +44,11 @@ class DataSFFoodTruckDataSource(FoodTruckDataSource):
             )
             response.raise_for_status()
         except requests.RequestException:
-            logger.exception("datasf_request_failed")
+            logger.exception("Couldn't reach the DataSF food truck API")
             return []
 
         raw_records = response.json()
-        logger.info("datasf_request_succeeded count=%d", len(raw_records))
+        logger.info("Got %d records back from DataSF", len(raw_records))
 
         records: list[FoodTruckRecord] = []
         for item in raw_records:

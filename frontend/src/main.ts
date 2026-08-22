@@ -34,6 +34,12 @@ async function main(): Promise<void> {
   panel.setOnSelect((truck) => map.focusTruck(truck));
   map.setOnClick((location) => loadTrucksFor(location, map, panel));
 
+  const jumpButton = document.getElementById("jump-to-sf");
+  jumpButton?.addEventListener("click", () => {
+    map.jumpTo(DEFAULT_LOCATION);
+    loadTrucksFor(DEFAULT_LOCATION, map, panel);
+  });
+
   // Auto-detect on load; fall back to the default SF location if the
   // browser denies permission, has no geolocation, or times out. The user
   // can always click elsewhere on the map to override either way.

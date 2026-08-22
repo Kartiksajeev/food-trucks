@@ -41,6 +41,11 @@ export class FoodTruckMap {
     this.onMapClick = callback;
   }
 
+  /** Animates the map to a location and zoom level — used by "Jump to San Francisco". */
+  jumpTo(location: LatLon, zoom = 14): void {
+    this.map.flyTo([location.lat, location.lon], zoom);
+  }
+
   /** Moves/creates the marker representing the searched location. */
   setUserLocation(location: LatLon): void {
     if (this.userMarker) {
@@ -78,6 +83,7 @@ export class FoodTruckMap {
   }
 
   private popupHtml(truck: Truck): string {
+    // Escaped via textContent-safe construction — see escapeHtml below.
     return `
       <strong>${escapeHtml(truck.name)}</strong><br>
       ${escapeHtml(truck.food_items)}<br>
@@ -86,6 +92,7 @@ export class FoodTruckMap {
   }
 }
 
+/** Minimal HTML-escaping so truck names/food items can't inject markup. */
 function escapeHtml(value: string): string {
   const div = document.createElement("div");
   div.textContent = value;
