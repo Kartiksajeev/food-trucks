@@ -1,0 +1,14 @@
+{
+  "name": "food-trucks-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Minimal TypeScript + Leaflet frontend for the KJBN Food Trucks assignment",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/leaflet": "^1.9.12"
+  }
+}
