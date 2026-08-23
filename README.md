@@ -26,6 +26,8 @@ coding challenge (Full-stack track, Food Trucks functional spec).
 |---|---|
 | **Live application** | https://food-trucks-1.onrender.com/ |
 | **GitHub repository** | https://github.com/Kartiksajeev/food-trucks |
+| **Screen recording** | https://drive.google.com/file/d/1LnYa_fnuwU07hq0AmtTfxZWuS1opelj9/view?usp=share_link |
+
 
 > Both frontend and backend are hosted on Render's free tier, which spins
 > down after 15 minutes of inactivity. The first request after idle time
