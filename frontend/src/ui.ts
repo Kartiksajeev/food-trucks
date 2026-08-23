@@ -12,7 +12,7 @@ export class TruckListPanel {
     this.container = element;
   }
 
-  /** Registers a callback fired when the user clicks a truck in the list. */
+  /** Registers a callback  */
   setOnSelect(callback: (truck: Truck) => void): void {
     this.onSelect = callback;
   }

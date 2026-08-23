@@ -1,10 +1,4 @@
-"""
-Business logic layer. Knows nothing about HTTP or Django REST Framework —
-it just takes coordinates and returns nearby trucks sorted by distance.
-Kept separate from views.py so it's independently unit-testable and so the
-same logic could be reused (e.g. from a management command) without going
-through the API.
-"""
+
 
 from dataclasses import dataclass
 from math import asin, cos, radians, sin, sqrt
@@ -18,7 +12,6 @@ EARTH_RADIUS_KM = 6371.0
 
 @dataclass(frozen=True)
 class NearbyTruck:
-    """A food truck record enriched with its distance from the query point."""
 
     external_id: str
     name: str
@@ -77,8 +70,6 @@ class NearbyTrucksService:
 def get_default_service() -> NearbyTrucksService:
     """
     Builds the service with whichever data source is configured.
-    This is the single place Step 2 will touch to switch from dummy data
-    to the live DataSF client (via settings.FOOD_TRUCK_DATA_SOURCE).
     """
     from django.utils.module_loading import import_string
 

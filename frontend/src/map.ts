@@ -83,7 +83,7 @@ export class FoodTruckMap {
   }
 
   private popupHtml(truck: Truck): string {
-    // Escaped via textContent-safe construction — see escapeHtml below.
+
     return `
       <strong>${escapeHtml(truck.name)}</strong><br>
       ${escapeHtml(truck.food_items)}<br>

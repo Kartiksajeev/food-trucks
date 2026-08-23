@@ -1,10 +1,5 @@
 """
-Step 2 data source: fetches food truck data live from the DataSF Socrata API
-(the "Mobile Food Facility Permit" dataset, id rqzj-sfat) on every call.
-
-This is the concrete implementation FOOD_TRUCK_DATA_SOURCE now points to.
-Nothing outside this file changed to make the switch — services.py and
-views.py never knew dummy_source.py existed in the first place.
+data source: fetches food truck data live from the DataSF Socrata API
 """
 
 import logging

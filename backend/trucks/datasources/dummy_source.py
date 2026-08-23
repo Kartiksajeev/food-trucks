@@ -1,10 +1,6 @@
 """
-Step 1 data source: a small hand-written set of realistic San Francisco
-food trucks, used so the API, service layer, and frontend can all be built
-and tested before we wire up the live DataSF API in Step 2.
-
-Coordinates are real SF locations so the "nearby" logic can be exercised
-meaningfully during development.
+data source: a small hand-written set of realistic San Francisco
+food trucks.
 """
 
 from .base import FoodTruckDataSource, FoodTruckRecord

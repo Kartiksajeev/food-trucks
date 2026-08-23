@@ -1,10 +1,3 @@
-"""
-Django settings for the Food Trucks backend.
-
-Secrets and environment-specific values are read from environment variables
-(see .env.example) rather than hardcoded, per the assignment's evaluation
-criteria on "effective use of environment variables".
-"""
 
 import os
 from pathlib import Path

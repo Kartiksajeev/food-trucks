@@ -40,9 +40,7 @@ async function main(): Promise<void> {
     loadTrucksFor(DEFAULT_LOCATION, map, panel);
   });
 
-  // Auto-detect on load; fall back to the default SF location if the
-  // browser denies permission, has no geolocation, or times out. The user
-  // can always click elsewhere on the map to override either way.
+  // Auto-detect on load
   let startingLocation: LatLon;
   try {
     startingLocation = await getBrowserLocation();
